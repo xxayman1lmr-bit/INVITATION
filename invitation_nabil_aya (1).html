@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Invitation Mariage — Nabil & Aya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --white:#ffffff;
+  --offwhite:#fdfaf4;
+  --cream:#f9f4ea;
+  --gold:#c9a84c;
+  --gold2:#e8c96e;
+  --gold3:#f5e4a8;
+  --gold-dark:#a07830;
+  --soft:#f0e8d4;
+}
+html,body{width:100%;min-height:100%;overflow-x:hidden;}
+body{background:var(--white);font-family:'Raleway',sans-serif;position:relative;}
+
+/* ===== BACKGROUND : blanc avec motif arabesque doré ===== */
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background: linear-gradient(160deg,#ffffff 0%,#fdf9f0 50%,#faf5e8 100%);
+}
+.bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(201,168,76,0.07) 49px,rgba(201,168,76,0.07) 50px),
+    repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(201,168,76,0.07) 49px,rgba(201,168,76,0.07) 50px);
+}
+.bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 34px,rgba(201,168,76,0.04) 34px,rgba(201,168,76,0.04) 35px),
+    repeating-linear-gradient(-45deg,transparent,transparent 34px,rgba(201,168,76,0.04) 34px,rgba(201,168,76,0.04) 35px);
+}
+
+/* Arabesque overlay */
+.arab-ov{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.07;}
+
+/* Radial gold glow center */
+.glow{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:800px;
+  background:radial-gradient(ellipse,rgba(201,168,76,0.1) 0%,transparent 70%);
+  z-index:1;pointer-events:none;
+}
+/* Corner glow */
+.glow-tl{position:fixed;top:-100px;left:-100px;width:350px;height:350px;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);z-index:1;pointer-events:none;}
+.glow-br{position:fixed;bottom:-100px;right:-100px;width:350px;height:350px;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);z-index:1;pointer-events:none;}
+
+/* ===== LETTER SCREEN ===== */
+#letter-screen{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:20px;
+  transition:opacity 0.9s ease,transform 0.9s ease;
+}
+#letter-screen.hide{opacity:0;transform:scale(1.03);pointer-events:none;}
+
+.letter-label{
+  font-family:'Raleway',sans-serif;font-weight:300;font-size:10px;
+  color:var(--gold-dark);letter-spacing:5px;text-transform:uppercase;
+  margin-bottom:26px;animation:fadeDown 1s ease both;
+}
+
+.letter-wrap{
+  width:min(310px,88vw);position:relative;
+  animation:floatL 4s ease-in-out infinite;
+}
+@keyframes floatL{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* Envelope */
+.lenv{
+  width:100%;
+  background:linear-gradient(145deg,#fffdf8,#f5edd8);
+  border-radius:4px 4px 6px 6px;
+  box-shadow:
+    0 25px 70px rgba(160,120,48,0.18),
+    0 0 0 1.5px rgba(201,168,76,0.5),
+    0 0 0 4px rgba(201,168,76,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  position:relative;overflow:hidden;cursor:pointer;
+}
+
+/* Flap */
+.env-flap{
+  width:100%;padding-bottom:47%;position:relative;
+  transform-origin:top center;
+  transition:transform 0.85s cubic-bezier(0.4,0.2,0.2,1);
+  z-index:4;
+}
+.env-flap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(150deg,#f5edd8,#e8d8b0);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+/* Gold border on flap */
+.env-flap::after{
+  content:'✦';position:absolute;
+  left:50%;top:26%;transform:translateX(-50%);
+  font-size:16px;color:rgba(201,168,76,0.6);z-index:5;
+}
+.lenv.open .env-flap{transform:perspective(900px) rotateX(-180deg);}
+
+/* Letter paper slides up */
+.lpaper{
+  position:absolute;bottom:0;left:5px;right:5px;height:0;
+  background:linear-gradient(180deg,#ffffff,#fdfaf3);
+  border-radius:2px;overflow:hidden;
+  transition:height 0.95s cubic-bezier(0.22,1,0.36,1) 0.45s;
+  z-index:3;
+  box-shadow:0 -4px 20px rgba(160,120,48,0.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+}
+.lenv.open .lpaper{height:88%;}
+.lpaper-in{
+  padding:18px 16px 14px;text-align:center;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 0.5s ease 1.15s,transform 0.5s ease 1.15s;width:100%;
+}
+.lenv.open .lpaper-in{opacity:1;transform:translateY(0);}
+
+/* Envelope triangles */
+.etl{position:absolute;bottom:0;left:0;width:50%;height:53%;background:linear-gradient(to right,#ddc898,#e8d8b0);clip-path:polygon(0 100%,100% 0,0 0);z-index:2;}
+.etr{position:absolute;bottom:0;right:0;width:50%;height:53%;background:linear-gradient(to left,#d4bc88,#dece98);clip-path:polygon(100% 100%,0 0,100% 0);z-index:2;}
+.ebt{position:absolute;bottom:0;left:0;right:0;height:53%;background:linear-gradient(to top,#e8d8b0,#f0e4c4);clip-path:polygon(0 0,50% 100%,100% 0);z-index:2;}
+.edec{position:absolute;inset:8px;border:1px solid rgba(201,168,76,0.2);border-radius:2px;z-index:1;pointer-events:none;}
+
+/* Wax seal */
+.wax{
+  position:absolute;bottom:20%;left:50%;transform:translateX(-50%);
+  width:60px;height:60px;
+  background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold-dark));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;color:rgba(255,255,255,0.95);
+  font-size:12px;font-weight:700;z-index:6;letter-spacing:1px;
+  box-shadow:0 4px 20px rgba(160,120,48,0.35),0 0 0 3px rgba(201,168,76,0.25),inset 0 1px 0 rgba(255,255,255,0.3);
+  transition:transform 0.5s ease,opacity 0.5s ease;
+}
+.lenv.open .wax{transform:translateX(-50%) scale(0);opacity:0;}
+
+/* Paper content */
+.p-bism{font-family:'Amiri',serif;font-size:14px;color:var(--gold-dark);direction:rtl;margin-bottom:8px;opacity:0.9;}
+.p-names{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#2a2a2a;letter-spacing:2px;margin:5px 0;}
+.p-line{height:1px;width:80%;margin:7px auto;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.p-sub{font-family:'Raleway',sans-serif;font-size:8px;font-weight:500;letter-spacing:2.5px;color:#555;text-transform:uppercase;line-height:2;}
+.p-date{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--gold-dark);margin-top:7px;}
+.p-stamp{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:8px auto 0;font-family:'Playfair Display',serif;font-size:11px;color:var(--gold);font-style:italic;}
+
+.lhint{color:var(--gold-dark);font-family:'Raleway',sans-serif;font-weight:300;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-top:24px;animation:blink 2.2s ease-in-out infinite;opacity:0.7;}
+.obtn{margin-top:13px;background:transparent;border:1px solid rgba(201,168,76,0.5);color:var(--gold-dark);padding:12px 34px;font-family:'Raleway',sans-serif;font-weight:500;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.3s;border-radius:2px;text-transform:uppercase;}
+.obtn:hover{background:rgba(201,168,76,0.08);}
+
+/* ===== MAIN PAGE ===== */
+.page{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:36px 20px 60px;
+}
+
+.top-orn{width:min(370px,95vw);margin-bottom:20px;animation:fadeDown 1s ease both;}
+
+/* ===== FLIP CARD ===== */
+.flip-stack{perspective:1400px;width:min(345px,95vw);position:relative;}
+.flip-card{
+  width:100%;position:relative;transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(0.4,0.2,0.2,1);cursor:pointer;
+}
+.flip-card.flipped{transform:rotateY(180deg);}
+.card-face{width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;position:relative;}
+.card-back-face{position:absolute;top:0;left:0;transform:rotateY(180deg);}
+
+/* Card surface — blanc & or */
+.card-surface{
+  background:linear-gradient(155deg,#ffffff 0%,#fdfaf2 40%,#fff9ee 70%,#faf4e4 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:
+    0 0 0 5px rgba(201,168,76,0.08),
+    0 0 0 8px rgba(201,168,76,0.04),
+    0 28px 80px rgba(160,120,48,0.14),
+    inset 0 0 60px rgba(201,168,76,0.03);
+  padding:30px 22px 26px;
+  text-align:center;min-height:570px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+}
+
+/* Corners */
+.corner{position:absolute;width:56px;height:56px;pointer-events:none;}
+.c-tl{top:8px;left:8px;}
+.c-tr{top:8px;right:8px;transform:scaleX(-1);}
+.c-bl{bottom:8px;left:8px;transform:scaleY(-1);}
+.c-br{bottom:8px;right:8px;transform:scale(-1);}
+
+/* Background watermark */
+.card-watermark{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;opacity:0.025;
+}
+.card-watermark svg{width:280px;height:280px;}
+
+/* Arch */
+.arch{
+  width:206px;
+  background:linear-gradient(175deg,#1a1a1a,#2a2a2a);
+  border-radius:103px 103px 6px 6px;
+  padding:26px 18px 22px;margin:0 auto 14px;
+  border:1px solid rgba(201,168,76,0.5);
+  box-shadow:0 8px 40px rgba(0,0,0,0.15),inset 0 1px 0 rgba(201,168,76,0.15);
+  position:relative;
+}
+.arch::before{content:'';position:absolute;inset:4px;border-radius:99px 99px 3px 3px;border:1px solid rgba(201,168,76,0.15);pointer-events:none;}
+
+.bism{font-family:'Amiri',serif;font-size:17px;color:var(--gold2);direction:rtl;margin-bottom:11px;text-shadow:0 1px 8px rgba(201,168,76,0.3);}
+
+.mono{position:relative;width:74px;height:62px;margin:0 auto 6px;}
+.mono-bg{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:rgba(255,255,255,0.07);position:absolute;line-height:1;}
+.mn{left:0;top:0;}.ma{right:0;top:5px;font-size:48px;}
+.mand{font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--gold2);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;}
+
+.cname{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:#f5f0e8;letter-spacing:3px;margin-bottom:3px;}
+.gdiv{display:flex;align-items:center;gap:8px;justify-content:center;margin:9px 0;}
+.gdiv span{height:1px;width:52px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.gdiv .st{color:var(--gold);font-size:10px;}
+.isub{font-family:'Raleway',sans-serif;font-weight:300;font-size:9.5px;color:rgba(245,240,232,0.55);letter-spacing:2px;text-transform:uppercase;line-height:2;margin-top:5px;}
+
+/* Info trio */
+.itrio{display:flex;justify-content:space-around;width:100%;border-top:1px solid rgba(201,168,76,0.2);padding-top:14px;margin-top:4px;gap:4px;}
+.icol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:transform 0.2s;}
+.icol:hover{transform:translateY(-2px);}
+.icol:not(:last-child){border-right:1px solid rgba(201,168,76,0.15);}
+.ibox{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);}
+.ibox svg{width:13px;height:13px;}
+.ilbl{font-family:'Raleway',sans-serif;font-weight:600;font-size:7px;letter-spacing:1.5px;color:#555;text-transform:uppercase;}
+.ival{font-family:'Playfair Display',serif;font-style:italic;font-size:11px;color:#333;text-align:center;line-height:1.4;}
+
+.closing{margin-top:12px;font-family:'Raleway',sans-serif;font-weight:300;font-size:8px;letter-spacing:2px;color:#777;text-transform:uppercase;line-height:2.2;border-top:1px solid rgba(201,168,76,0.15);padding-top:11px;width:100%;text-align:center;}
+.taphint{margin-top:13px;font-family:'Raleway',sans-serif;font-weight:400;font-size:9px;letter-spacing:2px;color:var(--gold-dark);text-transform:uppercase;opacity:0.6;animation:blink 2s ease-in-out infinite;}
+
+/* ===== BACK PAGES ===== */
+.back-page{width:100%;min-height:570px;display:none;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;gap:0;}
+.back-page.active{display:flex;}
+
+.bt{font-family:'Raleway',sans-serif;font-weight:600;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:3px;}
+.bh{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:#1a1a1a;margin-bottom:16px;}
+.barab{font-family:'Amiri',serif;font-size:21px;color:#333;direction:rtl;margin-bottom:16px;line-height:1.9;}
+
+/* Zellige frame */
+.zf{
+  width:100%;border:1.5px solid rgba(201,168,76,0.4);border-radius:4px;
+  padding:17px;background:rgba(201,168,76,0.03);position:relative;margin-bottom:12px;
+}
+.zf::before{content:'✦';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--offwhite);color:var(--gold);font-size:12px;padding:0 8px;}
+
+.drow{display:flex;align-items:flex-start;gap:13px;padding:11px 0;border-bottom:1px solid rgba(201,168,76,0.1);}
+.drow:last-child{border-bottom:none;}
+.dic{width:36px;height:36px;flex-shrink:0;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);}
+.dic svg{width:15px;height:15px;}
+.dt h3{font-family:'Raleway',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:2px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:3px;}
+.dt p{font-family:'Playfair Display',serif;font-size:17px;color:#1a1a1a;line-height:1.2;}
+.dt small{font-family:'Raleway',sans-serif;font-weight:300;font-size:10.5px;color:#777;font-style:italic;display:block;margin-top:2px;}
+
+/* Countdown */
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;margin-top:5px;}
+.cb{background:#1a1a1a;border:1px solid rgba(201,168,76,0.3);border-radius:4px;padding:10px 4px;text-align:center;}
+.cn{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:var(--gold2);display:block;line-height:1;}
+.cl{font-family:'Raleway',sans-serif;font-weight:300;font-size:8.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-top:2px;display:block;}
+
+/* Map btn */
+.mbtn{display:flex;align-items:center;gap:10px;background:#1a1a1a;color:#f5f0e8;text-decoration:none;padding:13px 22px;font-family:'Raleway',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--gold);border-radius:2px;margin-top:14px;transition:all 0.3s;width:100%;justify-content:center;}
+.mbtn:hover{background:#2a2a2a;}
+.mbtn svg{width:14px;height:14px;color:var(--gold);}
+
+/* Nav */
+.ndots{display:flex;gap:10px;margin-top:20px;justify-content:center;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(201,168,76,0.2);border:1px solid var(--gold);cursor:pointer;transition:all 0.3s;}
+.dot.active{background:var(--gold);transform:scale(1.3);}
+.narrows{display:flex;justify-content:space-between;width:min(345px,95vw);margin-top:13px;padding:0 4px;}
+.abtn{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;color:var(--gold-dark);}
+.abtn:hover{background:rgba(201,168,76,0.18);}
+.abtn:disabled{opacity:0.25;cursor:default;}
+.abtn svg{width:17px;height:17px;}
+.plbl{font-family:'Raleway',sans-serif;font-weight:300;font-size:10px;color:rgba(160,120,48,0.7);letter-spacing:3px;display:flex;align-items:center;text-transform:uppercase;}
+
+.born{width:min(270px,80vw);margin-top:24px;opacity:0.4;}
+.petal{position:fixed;pointer-events:none;z-index:5;animation:petalFall linear infinite;opacity:0;}
+
+/* MAP PREVIEW */
+.mapbox{
+  width:100%;height:125px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.05),rgba(201,168,76,0.1));
+  border:1.5px solid rgba(201,168,76,0.25);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:4px;position:relative;overflow:hidden;
+}
+
+@keyframes blink{0%,100%{opacity:0.3;}50%{opacity:0.85;}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes petalFall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0.9;}50%{transform:translateY(50vh) rotate(180deg) translateX(25px);opacity:0.5;}100%{transform:translateY(110vh) rotate(360deg) translateX(-20px);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg"></div>
+<div class="glow"></div>
+<div class="glow-tl"></div>
+<div class="glow-br"></div>
+
+<!-- Arabesque overlay -->
+<svg class="arab-ov" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="ap" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <!-- 8-pointed star marocain -->
+      <polygon points="50,6 58,30 82,30 63,46 70,70 50,56 30,70 37,46 18,30 42,30" fill="none" stroke="#c9a84c" stroke-width="0.8"/>
+      <circle cx="50" cy="50" r="16" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+      <circle cx="50" cy="50" r="7" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+      <!-- Petits losanges aux coins -->
+      <polygon points="0,0 8,0 0,8" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+      <polygon points="100,0 92,0 100,8" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+      <polygon points="0,100 8,100 0,92" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+      <polygon points="100,100 92,100 100,92" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+      <!-- Croix centrale -->
+      <line x1="50" y1="34" x2="50" y2="38" stroke="#c9a84c" stroke-width="0.5"/>
+      <line x1="50" y1="62" x2="50" y2="66" stroke="#c9a84c" stroke-width="0.5"/>
+      <line x1="34" y1="50" x2="38" y2="50" stroke="#c9a84c" stroke-width="0.5"/>
+      <line x1="62" y1="50" x2="66" y2="50" stroke="#c9a84c" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#ap)"/>
+</svg>
+
+<!-- ============================================================ -->
+<!--                     LETTER SCREEN                           -->
+<!-- ============================================================ -->
+<div id="letter-screen">
+  <div class="letter-label">✦ Invitation de Mariage · دعوة زواج ✦</div>
+
+  <div class="letter-wrap">
+    <div class="lenv" id="lenv">
+      <div class="env-flap"></div>
+      <div class="lpaper" id="lpaper">
+        <div class="lpaper-in">
+          <div class="p-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="p-line"></div>
+          <div class="p-names">NABIL &amp; AYA</div>
+          <div class="p-line"></div>
+          <div class="p-sub">ONT L'HONNEUR DE VOUS INVITER<br>À LEUR CÉLÉBRATION DE MARIAGE</div>
+          <div class="p-date">Vendredi 17 Juillet 2026 · 19h00</div>
+          <div class="p-stamp">N·A</div>
+        </div>
+      </div>
+      <div class="etl"></div><div class="etr"></div><div class="ebt"></div>
+      <div class="edec"></div>
+      <div class="wax">N·A</div>
+      <div style="height:215px;"></div>
+    </div>
+  </div>
+
+  <p class="lhint">✦ Touchez la lettre pour ouvrir ✦</p>
+  <button class="obtn" id="obtn">Ouvrir · افتح الدعوة</button>
+</div>
+
+<!-- ============================================================ -->
+<!--                      MAIN PAGE                              -->
+<!-- ============================================================ -->
+<div class="page" id="mainPage" style="display:none;">
+
+  <!-- Top ornament -->
+  <svg class="top-orn" viewBox="0 0 370 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="152" y2="27" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+    <line x1="218" y1="27" x2="370" y2="27" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+    <polygon points="185,8 193,24 185,40 177,24" fill="none" stroke="#c9a84c" stroke-width="1.1"/>
+    <circle cx="185" cy="27" r="17" fill="none" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+    <circle cx="185" cy="27" r="8" fill="none" stroke="#c9a84c" stroke-width="0.7"/>
+    <polygon points="185,19 189,25 185,31 181,25" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="162" cy="27" r="2.5" fill="#c9a84c" opacity="0.5"/>
+    <circle cx="208" cy="27" r="2.5" fill="#c9a84c" opacity="0.5"/>
+    <circle cx="142" cy="27" r="1.5" fill="#c9a84c" opacity="0.35"/>
+    <circle cx="228" cy="27" r="1.5" fill="#c9a84c" opacity="0.35"/>
+    <path d="M95 27 Q115 13 137 27" stroke="#c9a84c" stroke-width="0.65" fill="none" opacity="0.45"/>
+    <path d="M233 27 Q255 13 277 27" stroke="#c9a84c" stroke-width="0.65" fill="none" opacity="0.45"/>
+    <!-- Small arabesques -->
+    <path d="M55 27 Q65 20 75 27 Q65 34 55 27Z" fill="none" stroke="#c9a84c" stroke-width="0.5" opacity="0.35"/>
+    <path d="M295 27 Q305 20 315 27 Q305 34 295 27Z" fill="none" stroke="#c9a84c" stroke-width="0.5" opacity="0.35"/>
+  </svg>
+
+  <!-- FLIP STACK -->
+  <div class="flip-stack">
+    <div class="flip-card" id="flipCard">
+
+      <!-- ===== FRONT ===== -->
+      <div class="card-face card-surface" id="cardFront">
+
+        <!-- Coin SVG x4 -->
+        <svg class="corner c-tl" viewBox="0 0 56 56" fill="none">
+          <path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/>
+          <circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/>
+          <path d="M20 2 Q25 10 32 2" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <path d="M2 20 Q10 25 2 32" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/>
+        </svg>
+        <svg class="corner c-tr" viewBox="0 0 56 56" fill="none">
+          <path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/>
+          <circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/>
+          <path d="M20 2 Q25 10 32 2" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <path d="M2 20 Q10 25 2 32" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/>
+        </svg>
+        <svg class="corner c-bl" viewBox="0 0 56 56" fill="none">
+          <path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/>
+          <circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/>
+          <path d="M20 2 Q25 10 32 2" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <path d="M2 20 Q10 25 2 32" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/>
+        </svg>
+        <svg class="corner c-br" viewBox="0 0 56 56" fill="none">
+          <path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/>
+          <circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/>
+          <path d="M20 2 Q25 10 32 2" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <path d="M2 20 Q10 25 2 32" fill="none" stroke="#c9a84c" stroke-width="0.6"/>
+          <circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/>
+        </svg>
+
+        <!-- Watermark arabesque -->
+        <div class="card-watermark">
+          <svg viewBox="0 0 200 200" fill="none">
+            <polygon points="100,10 116,60 168,60 126,90 142,140 100,110 58,140 74,90 32,60 84,60" stroke="#c9a84c" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="55" stroke="#c9a84c" stroke-width="1"/>
+            <circle cx="100" cy="100" r="35" stroke="#c9a84c" stroke-width="0.8"/>
+            <circle cx="100" cy="100" r="15" stroke="#c9a84c" stroke-width="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Flowers -->
+        <svg style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:268px;opacity:0.9;pointer-events:none" viewBox="0 0 268 88" fill="none">
+          <path d="M26 83Q12 40 57 18Q49 54 26 83Z" fill="#4a7c59" opacity="0.7"/>
+          <path d="M34 78Q16 46 55 28Q47 60 34 78Z" fill="#3d6b4a" opacity="0.5"/>
+          <path d="M242 83Q256 40 211 18Q219 54 242 83Z" fill="#4a7c59" opacity="0.7"/>
+          <path d="M234 78Q252 46 213 28Q221 60 234 78Z" fill="#3d6b4a" opacity="0.5"/>
+          <path d="M60 70Q50 33 91 13Q84 48 60 70Z" fill="#4a7c59" opacity="0.7"/>
+          <path d="M208 70Q218 33 177 13Q184 48 208 70Z" fill="#4a7c59" opacity="0.7"/>
+          <path d="M94 58Q86 27 114 12Q110 42 94 58Z" fill="#5a8c69" opacity="0.6"/>
+          <path d="M174 58Q182 27 154 12Q158 42 174 58Z" fill="#5a8c69" opacity="0.6"/>
+          <path d="M122 52Q116 24 134 10Q136 36 122 52Z" fill="#4a7c59" opacity="0.5"/>
+          <path d="M146 52Q152 24 134 10Q132 36 146 52Z" fill="#4a7c59" opacity="0.5"/>
+          <g transform="translate(134,37)">
+            <circle r="25" fill="#fffdf8" opacity="0.98"/>
+            <ellipse cx="0" cy="-16" rx="11" ry="18" fill="white"/>
+            <ellipse cx="15" cy="-8" rx="11" ry="18" fill="#f8f4ef" transform="rotate(72,15,-8)"/>
+            <ellipse cx="9" cy="14" rx="11" ry="18" fill="white" transform="rotate(144,9,14)"/>
+            <ellipse cx="-9" cy="14" rx="11" ry="18" fill="#f8f4ef" transform="rotate(216,-9,14)"/>
+            <ellipse cx="-15" cy="-8" rx="11" ry="18" fill="white" transform="rotate(288,-15,-8)"/>
+            <circle r="9" fill="#f0d5a0" opacity="0.85"/>
+            <circle r="4" fill="#e8c070" opacity="0.7"/>
+          </g>
+          <g transform="translate(191,50)" opacity="0.88">
+            <circle r="16" fill="#fffdf8"/>
+            <ellipse cx="0" cy="-10" rx="7" ry="12" fill="white"/>
+            <ellipse cx="10" cy="-5" rx="7" ry="12" fill="#f8f4ef" transform="rotate(72,10,-5)"/>
+            <ellipse cx="6" cy="9" rx="7" ry="12" fill="white" transform="rotate(144,6,9)"/>
+            <ellipse cx="-6" cy="9" rx="7" ry="12" fill="#f8f4ef" transform="rotate(216,-6,9)"/>
+            <ellipse cx="-10" cy="-5" rx="7" ry="12" fill="white" transform="rotate(288,-10,-5)"/>
+            <circle r="5.5" fill="#f0d5a0" opacity="0.8"/>
+          </g>
+          <g transform="translate(77,50)" opacity="0.85">
+            <circle r="14" fill="#fffdf8"/>
+            <ellipse cx="0" cy="-9" rx="6" ry="11" fill="white"/>
+            <ellipse cx="9" cy="-4" rx="6" ry="11" fill="#f8f4ef" transform="rotate(72,9,-4)"/>
+            <ellipse cx="5" cy="8" rx="6" ry="11" fill="white" transform="rotate(144,5,8)"/>
+            <ellipse cx="-5" cy="8" rx="6" ry="11" fill="#f8f4ef" transform="rotate(216,-5,8)"/>
+            <ellipse cx="-9" cy="-4" rx="6" ry="11" fill="white" transform="rotate(288,-9,-4)"/>
+            <circle r="4.5" fill="#f0d5a0" opacity="0.8"/>
+          </g>
+          <ellipse cx="112" cy="66" rx="6" ry="8" fill="#f0ead8" opacity="0.6" transform="rotate(-18,112,66)"/>
+          <ellipse cx="156" cy="66" rx="6" ry="8" fill="#f0ead8" opacity="0.6" transform="rotate(18,156,66)"/>
+        </svg>
+
+        <!-- Arch -->
+        <div class="arch" style="margin-top:76px;">
+          <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="mono">
+            <span class="mono-bg mn">N</span>
+            <span class="mono-bg ma">A</span>
+            <span class="mand">&amp;</span>
+          </div>
+          <div class="cname">NABIL &amp; AYA</div>
+          <div class="gdiv"><span></span><span class="st">✦</span><span></span></div>
+          <div class="isub">ONT L'HONNEUR DE VOUS INVITER<br>À LEUR CÉLÉBRATION DE MARIAGE</div>
+        </div>
+
+        <!-- Info trio -->
+        <div class="itrio">
+          <div class="icol">
+            <div class="ibox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="ilbl">Date</div>
+            <div class="ival">Vendredi<br>17.07.2026</div>
+          </div>
+          <div class="icol" onclick="window.open('https://maps.app.goo.gl/C3oYqsVJEjzaZwFS9','_blank')">
+            <div class="ibox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+            <div class="ilbl">Lieu</div>
+            <div class="ival">Cliquez<br>📍 Maps</div>
+          </div>
+          <div class="icol">
+            <div class="ibox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="ilbl">Heure</div>
+            <div class="ival">Accueil<br>19h00</div>
+          </div>
+        </div>
+
+        <div class="closing">
+          نُسعد بحضوركم في هذه المناسبة السعيدة<br>
+          NOUS AIMERIONS VOUS VOIR EN CE JOUR BÉNI
+        </div>
+        <div class="taphint">✦ Glissez pour découvrir ✦</div>
+      </div>
+
+      <!-- ===== BACK ===== -->
+      <div class="card-face card-back-face card-surface" id="cardBack">
+        <svg class="corner c-tl" viewBox="0 0 56 56" fill="none"><path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/><circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/><circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/></svg>
+        <svg class="corner c-tr" viewBox="0 0 56 56" fill="none"><path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/><circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/><circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/></svg>
+        <svg class="corner c-bl" viewBox="0 0 56 56" fill="none"><path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/><circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/><circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/></svg>
+        <svg class="corner c-br" viewBox="0 0 56 56" fill="none"><path d="M2 2L32 2L2 32Z" stroke="#c9a84c" stroke-width="0.9" fill="none"/><circle cx="9" cy="9" r="3.5" fill="none" stroke="#c9a84c" stroke-width="0.7"/><circle cx="4" cy="4" r="1.5" fill="#c9a84c" opacity="0.4"/></svg>
+        <div class="card-watermark"><svg viewBox="0 0 200 200" fill="none"><polygon points="100,10 116,60 168,60 126,90 142,140 100,110 58,140 74,90 32,60 84,60" stroke="#c9a84c" stroke-width="1.5"/><circle cx="100" cy="100" r="55" stroke="#c9a84c" stroke-width="1"/><circle cx="100" cy="100" r="35" stroke="#c9a84c" stroke-width="0.8"/></svg></div>
+
+        <!-- PAGE 1 -->
+        <div class="back-page active" id="page1">
+          <div style="text-align:center;margin-bottom:14px;">
+            <svg width="50" height="50" viewBox="0 0 60 60" fill="none"><polygon points="30,3 37,22 57,22 41,35 47,54 30,42 13,54 19,35 3,22 23,22" fill="none" stroke="#c9a84c" stroke-width="1.2"/><circle cx="30" cy="30" r="13" fill="none" stroke="#c9a84c" stroke-width="0.7"/></svg>
+          </div>
+          <div class="bt">Détails · التفاصيل</div>
+          <div class="bh">Date &amp; Heure</div>
+          <div class="zf">
+            <div class="drow">
+              <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="dt"><h3>Date · التاريخ</h3><p>Vendredi 17 Juillet 2026</p><small>الجمعة · 17 يوليوز 2026</small></div>
+            </div>
+            <div class="drow">
+              <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="dt"><h3>Heure · الوقت</h3><p>19h00 — Accueil</p><small>استقبال الضيوف من الساعة 7 مساءً</small></div>
+            </div>
+          </div>
+          <div style="width:100%;text-align:center;margin-top:2px;">
+            <div style="font-family:'Raleway',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:2px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:7px;">Compte à Rebours</div>
+            <div class="cdg">
+              <div class="cb"><span class="cn" id="d2">--</span><span class="cl">Jours</span></div>
+              <div class="cb"><span class="cn" id="h2">--</span><span class="cl">Heures</span></div>
+              <div class="cb"><span class="cn" id="m2">--</span><span class="cl">Min</span></div>
+              <div class="cb"><span class="cn" id="s2">--</span><span class="cl">Sec</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="back-page" id="page2">
+          <div style="text-align:center;margin-bottom:14px;">
+            <svg width="50" height="50" viewBox="0 0 60 60" fill="none"><polygon points="30,3 37,22 57,22 41,35 47,54 30,42 13,54 19,35 3,22 23,22" fill="none" stroke="#c9a84c" stroke-width="1.2"/><circle cx="30" cy="30" r="13" fill="none" stroke="#c9a84c" stroke-width="0.7"/><path d="M30 20C26.13 20 23 23.13 23 27c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="rgba(201,168,76,0.25)" stroke="#c9a84c" stroke-width="0.7"/></svg>
+          </div>
+          <div class="bt">Localisation · الموقع</div>
+          <div class="bh">Salle de Fête</div>
+          <div class="zf">
+            <div class="drow" style="border-bottom:none;">
+              <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+              <div class="dt"><h3>Adresse · العنوان</h3><p>Voir sur Maps</p><small>اضغط الزر أدناه لفتح الموقع</small></div>
+            </div>
+          </div>
+          <div class="mapbox">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.1" viewBox="0 0 300 125"><line x1="0" y1="62" x2="300" y2="62" stroke="#a07830" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="125" stroke="#a07830" stroke-width="1"/><line x1="0" y1="31" x2="300" y2="31" stroke="#a07830" stroke-width="0.5"/><line x1="0" y1="93" x2="300" y2="93" stroke="#a07830" stroke-width="0.5"/><line x1="75" y1="0" x2="75" y2="125" stroke="#a07830" stroke-width="0.5"/><line x1="225" y1="0" x2="225" y2="125" stroke="#a07830" stroke-width="0.5"/><path d="M50 62Q90 48 130 62Q170 76 210 58Q240 46 270 62" stroke="#c9a84c" stroke-width="2" fill="none"/></svg>
+            <div style="text-align:center;z-index:1;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <div style="font-family:'Raleway',sans-serif;font-size:9.5px;font-weight:500;color:var(--gold-dark);letter-spacing:1px;margin-top:3px;">📍 Localisation</div>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/C3oYqsVJEjzaZwFS9" target="_blank" class="mbtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Ouvrir Google Maps · افتح الخريطة
+          </a>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="back-page" id="page3">
+          <div style="text-align:center;margin-bottom:12px;">
+            <svg width="50" height="50" viewBox="0 0 60 60" fill="none"><polygon points="30,3 37,22 57,22 41,35 47,54 30,42 13,54 19,35 3,22 23,22" fill="none" stroke="#c9a84c" stroke-width="1.2"/><circle cx="30" cy="30" r="13" fill="none" stroke="#c9a84c" stroke-width="0.7"/><path d="M22 27Q30 21 38 27Q30 38 22 27Z" fill="rgba(201,168,76,0.25)" stroke="#c9a84c" stroke-width="0.7"/></svg>
+          </div>
+          <div class="bt">Message · رسالتنا</div>
+          <div class="bh">Notre Invitation</div>
+          <div class="zf" style="text-align:center;padding:20px 16px;">
+            <div class="barab">يسعدنا أن نتشارك معكم<br>فرحة هذا اليوم المبارك</div>
+            <div class="gdiv" style="justify-content:center;"><span></span><span class="st">✦</span><span></span></div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;color:#444;line-height:1.9;margin-top:11px;">
+              « Nous aimerions vous voir avec nous<br>lors de notre journée la plus spéciale »
+            </div>
+          </div>
+          <div style="margin-top:16px;text-align:center;">
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold-dark);letter-spacing:5px;">N &amp; A</div>
+            <div style="font-family:'Amiri',serif;font-size:14px;color:#666;margin-top:5px;direction:rtl;">نبيل &amp; آية · 17 يوليوز 2026 · 19h00</div>
+          </div>
+          <svg style="width:150px;margin-top:16px;opacity:0.5" viewBox="0 0 150 38" fill="none">
+            <line x1="0" y1="19" x2="55" y2="19" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+            <line x1="95" y1="19" x2="150" y2="19" stroke="#c9a84c" stroke-width="0.7" opacity="0.5"/>
+            <circle cx="75" cy="19" r="8" fill="none" stroke="#c9a84c" stroke-width="0.8"/>
+            <polygon points="75,11 78,17 75,23 72,17" fill="rgba(201,168,76,0.25)" stroke="#c9a84c" stroke-width="0.5"/>
+            <circle cx="63" cy="19" r="1.8" fill="#c9a84c" opacity="0.4"/>
+            <circle cx="87" cy="19" r="1.8" fill="#c9a84c" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="ndots" id="ndots">
+    <div class="dot active" onclick="goTo(0)"></div>
+    <div class="dot" onclick="goTo(1)"></div>
+    <div class="dot" onclick="goTo(2)"></div>
+    <div class="dot" onclick="goTo(3)"></div>
+  </div>
+  <div class="narrows">
+    <button class="abtn" id="bprev" onclick="nav(-1)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="plbl" id="plbl">Couverture</div>
+    <button class="abtn" id="bnext" onclick="nav(1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <svg class="born" viewBox="0 0 270 44" fill="none">
+    <line x1="0" y1="22" x2="105" y2="22" stroke="#c9a84c" stroke-width="0.7" opacity="0.35"/>
+    <line x1="165" y1="22" x2="270" y2="22" stroke="#c9a84c" stroke-width="0.7" opacity="0.35"/>
+    <polygon points="135,5 142,19 135,33 128,19" fill="none" stroke="#c9a84c" stroke-width="0.9"/>
+    <circle cx="135" cy="22" r="12" fill="none" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+    <circle cx="117" cy="22" r="2" fill="#c9a84c" opacity="0.4"/>
+    <circle cx="153" cy="22" r="2" fill="#c9a84c" opacity="0.4"/>
+    <circle cx="106" cy="22" r="1.2" fill="#c9a84c" opacity="0.25"/>
+    <circle cx="164" cy="22" r="1.2" fill="#c9a84c" opacity="0.25"/>
+  </svg>
+
+</div><!-- end main page -->
+
+<script>
+let cur=0,opened=false;
+const labels=['Couverture','Date & Heure','Localisation','Message'];
+const bpages=['page1','page2','page3'];
+
+// LETTER
+function tryOpen(){
+  if(opened)return; opened=true;
+  document.getElementById('obtn').disabled=true;
+  document.getElementById('lenv').classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('letter-screen').classList.add('hide');
+    setTimeout(()=>{
+      document.getElementById('letter-screen').style.display='none';
+      const mp=document.getElementById('mainPage');
+      mp.style.display='flex';
+      mp.style.animation='fadeUp 0.8s ease both';
+      startCD(); spawnPetals();
+    },900);
+  },2100);
+}
+document.getElementById('lenv').addEventListener('click',tryOpen);
+document.getElementById('obtn').addEventListener('click',tryOpen);
+
+// FLIP
+function nav(d){const n=cur+d;if(n<0||n>3)return;goTo(n);}
+function goTo(i){
+  if(i===cur)return;
+  const c=document.getElementById('flipCard');
+  if(i>0){
+    c.classList.add('flipped');
+    bpages.forEach((p,j)=>document.getElementById(p).classList.toggle('active',j===i-1));
+  } else c.classList.remove('flipped');
+  cur=i; upNav();
+}
+function upNav(){
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+  document.getElementById('bprev').disabled=cur===0;
+  document.getElementById('bnext').disabled=cur===3;
+  document.getElementById('plbl').textContent=labels[cur];
+}
+let tx=0;
+document.getElementById('flipCard').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('flipCard').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)nav(dx<0?1:-1);},{passive:true});
+document.getElementById('cardFront').addEventListener('click',()=>{if(cur===0)nav(1);});
+
+// COUNTDOWN
+function startCD(){
+  const t=new Date('2026-07-17T19:00:00');
+  function tick(){
+    const df=t-new Date();
+    if(df<=0){['d2','h2','m2','s2'].forEach(id=>document.getElementById(id).textContent='00');return;}
+    document.getElementById('d2').textContent=String(Math.floor(df/86400000)).padStart(2,'0');
+    document.getElementById('h2').textContent=String(Math.floor((df%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('m2').textContent=String(Math.floor((df%3600000)/60000)).padStart(2,'0');
+    document.getElementById('s2').textContent=String(Math.floor((df%60000)/1000)).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+}
+
+// PETALS — dorées et blanches
+function spawnPetals(){
+  const cols=['rgba(201,168,76,0.55)','rgba(232,201,110,0.45)','rgba(245,228,168,0.5)','rgba(255,250,235,0.6)','rgba(160,120,48,0.3)'];
+  const shapes=['50%','30% 70% 70% 30%','40% 60%'];
+  function drop(){
+    const p=document.createElement('div');p.className='petal';
+    const sz=Math.random()*7+4;
+    p.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;background:${cols[~~(Math.random()*cols.length)]};animation-duration:${Math.random()*9+7}s;animation-delay:${Math.random()*2}s;border-radius:${shapes[~~(Math.random()*shapes.length)]};`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),17000);
+  }
+  for(let i=0;i<10;i++)setTimeout(drop,i*350);
+  setInterval(drop,2000);
+}
+</script>
+</body>
+</html>
